@@ -1,3 +1,21 @@
+CREATE DATABASE EscolaDB;
 
+USE EscolaDB;
 
+CREATE TABLE descarte_eletronico (
+    id BIGINT IDENTITY(1,1) NOT NULL,
+    matricula_aluno VARCHAR(20) NOT NULL,
+    tipo_item VARCHAR(20) NOT NULL,
+    peso_gramas FLOAT NOT NULL,
+    pontos_gerados INT NOT NULL DEFAULT 0,
+    validado BIT NOT NULL DEFAULT 0,
+    CONSTRAINT pk_descarte_eletronico PRIMARY KEY (id),
+    CONSTRAINT ck_tipo_item CHECK (tipo_item IN ('BATERIA', 'CABO', 'PLACA', 'CELULAR_ANTIGO'))
+);
 
+INSERT INTO descarte_eletronico (matricula_aluno, tipo_item, peso_gramas, pontos_gerados, validado) VALUES
+('RM12345', 'BATERIA', 250, 0, 0),
+('RM12345', 'PLACA', 500, 0, 0),
+('RM67890', 'CELULAR_ANTIGO', 180, 0, 0),
+('RM67890', 'CABO', 300, 0, 0),
+('RM11111', 'BATERIA', 100, 5, 1);
